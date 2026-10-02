@@ -1,45 +1,304 @@
+:root {
+  --bg: #0b0d17;
+  --texto: #eef0f8;
+  --texto-suave: #9aa1bd;
+  --vidro: rgba(255, 255, 255, 0.06);
+  --vidro-borda: rgba(255, 255, 255, 0.12);
+  --azul: #00458a;
+  --azul-claro: #3b82f6;
+  --violeta: #8b5cf6;
+  --ciano: #22d3ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
 body {
-
-    background-color: #111; /*Cor de fundo dap pagina*/
-    color: white; /*cor do texto*/
-    font-family: 'Segoe UI', sans-serif; /*Tipo da fonte do texto*/
-    margin: 0; /*Remove margens brancas do navegador*/
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--texto);
+  font-family: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-.container{
-
-    text-align: center; /*Alinha tudo o que está dentro para o centro da pagina*/
-    padding-top: 50px; /*Da uma aliviada no topo da pagina, para nao ficar encostado*/
-    max-width: 400px;  /*Limite da lista, para nao ficar muito largo*/
-    margin: 0 auto; /*Centraliza o bloco na tela*/
-
+/* ---------- Fundo aurora ---------- */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.foto-perfil{
-
-    width: 120px; /*Define o tamanho*/
-    border-radius: 50%; /*Transforma a foto de perfil em uma forma circular*/
-    border: 3px solid #00458a; /*Cor da borda*/
-
+.aurora::after {
+  /* grão sutil por cima das luzes */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: 0.5;
 }
 
-.link-botao{
-
-    display: block;
-    background-color: #222;
-    color: white;
-    text-decoration: none;
-    padding: 15px;
-    margin: 10px 0;
-    border-radius: 8px;
-    border: 1px solid #333;
-    transition: 0.3s;
-
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
 }
 
-.link-botao:hover{ /*Efeito quando passa o mouse por cima*/
+.blob-1 {
+  width: 420px;
+  height: 420px;
+  background: var(--azul-claro);
+  top: -120px;
+  left: -100px;
+  animation: flutuar 18s ease-in-out infinite;
+}
 
-    background-color: #00458a;
-    transform: scale(1.02);
+.blob-2 {
+  width: 380px;
+  height: 380px;
+  background: var(--violeta);
+  bottom: -140px;
+  right: -80px;
+  animation: flutuar 22s ease-in-out infinite reverse;
+}
 
+.blob-3 {
+  width: 300px;
+  height: 300px;
+  background: var(--ciano);
+  top: 45%;
+  left: 55%;
+  opacity: 0.28;
+  animation: flutuar 26s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(40px, 30px) scale(1.08); }
+  66%      { transform: translate(-30px, 50px) scale(0.95); }
+}
+
+/* ---------- Layout ---------- */
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  padding: 64px 20px 40px;
+  text-align: center;
+}
+
+/* ---------- Perfil ---------- */
+.perfil {
+  animation: subir 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.avatar-ring {
+  width: 136px;
+  height: 136px;
+  margin: 0 auto 20px;
+  padding: 4px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--azul-claro), var(--violeta), var(--ciano), var(--azul-claro));
+  box-shadow: 0 0 40px rgba(59, 130, 246, 0.35);
+  animation: girar 8s linear infinite;
+}
+
+.foto-perfil {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--bg);
+  background: var(--bg);
+  /* contra-gira para a foto não rodar junto com o anel */
+  animation: girar 8s linear infinite reverse;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+.nome {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #fff, #b9c6ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tagline {
+  margin: 8px 0 0;
+  color: var(--texto-suave);
+  font-size: 1rem;
+}
+
+.foguete {
+  display: inline-block;
+  animation: decolar 2.8s ease-in-out infinite;
+}
+
+@keyframes decolar {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(3px, -4px); }
+}
+
+/* ---------- Links ---------- */
+.links {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.link-botao {
+  --cor: var(--azul-claro);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.05rem;
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  animation: subir 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.25s + var(--i) * 0.12s);
+}
+
+.link-botao::before {
+  /* preenchimento colorido que desliza no hover */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, var(--cor), transparent 85%);
+  opacity: 0;
+  transform: translateX(-30%);
+  transition: opacity 0.3s ease, transform 0.4s ease;
+  z-index: 0;
+}
+
+.link-botao > * {
+  position: relative;
+  z-index: 1;
+}
+
+.link-botao:hover,
+.link-botao:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--cor);
+  box-shadow: 0 12px 30px -10px var(--cor);
+}
+
+.link-botao:hover::before,
+.link-botao:focus-visible::before {
+  opacity: 0.35;
+  transform: translateX(0);
+}
+
+.link-botao:focus-visible {
+  outline: 2px solid var(--cor);
+  outline-offset: 3px;
+}
+
+.link-botao:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.github    { --cor: #8b5cf6; }
+.linkedin  { --cor: #0a66c2; }
+.instagram { --cor: #e1306c; }
+
+.icone {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.texto {
+  flex: 1;
+  text-align: left;
+}
+
+.seta {
+  width: 20px;
+  height: 20px;
+  opacity: 0.5;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.link-botao:hover .seta,
+.link-botao:focus-visible .seta {
+  opacity: 1;
+  transform: translate(3px, -3px);
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  margin-top: 40px;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  opacity: 0.7;
+  animation: subir 0.8s ease both;
+  animation-delay: 0.8s;
+}
+
+.rodape p {
+  margin: 0;
+}
+
+/* ---------- Entrada ---------- */
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Acessibilidade e telas pequenas ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .container {
+    padding-top: 44px;
+  }
+  .nome {
+    font-size: 1.5rem;
+  }
 }
